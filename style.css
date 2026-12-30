@@ -1,0 +1,16 @@
+@font-face { font-family: "Bagel Fat One"; src: url("BagelFatOne_400Regular.ttf"); font-display: swap; }
+@font-face { font-family: Nunito; font-weight: 600; src: url("Nunito_600SemiBold.ttf"); font-display: swap; }
+@font-face { font-family: Nunito; font-weight: 800; src: url("Nunito_800ExtraBold.ttf"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #FFE3F0; color: #3A0724; font: 600 18px/1.55 Nunito, system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1, .brand { font-family: "Bagel Fat One", Nunito, sans-serif; font-weight: 400; line-height: 1.05; }
+h1 { font-size: clamp(40px, 11vw, 64px); margin: 40px 0 16px; }
+h2 { font-size: 20px; font-weight: 800; margin: 28px 0 4px; }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 22px; }
+a { color: inherit; }
+.brand { font-size: 26px; text-decoration: none; }
+.card { background: #FF8CC6; border: 3px solid #3A0724; border-radius: 28px; padding: 24px; margin: 28px 0; }
+.card b { display: block; font: 400 34px/1.1 "Bagel Fat One", Nunito, sans-serif; margin-top: 8px; }
+footer { margin-top: 48px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 16px; }
