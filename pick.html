@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pick the password to my phone</title>
+<meta property="og:title" content="Pick the password to my phone">
+<meta property="og:description" content="I have to type it to open my apps.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a class="brand" href="./">sweet talk</a>
+<form id="pick">
+<h1 id="ask">What does your friend need to hear before scrolling?</h1>
+<p>You pick the words. They type them to open their apps.</p>
+<div id="ideas" class="ideas"></div>
+<label for="line">Or write your own</label>
+<textarea id="line" maxlength="90" rows="2"></textarea>
+<label for="name">Your first name</label>
+<input id="name" maxlength="24" autocomplete="given-name">
+<p id="problem" class="problem" role="alert"></p>
+<button id="send">Send it to them</button>
+<p class="note">It goes in a message from you. We don't keep it.</p>
+</form>
+<section id="after" hidden>
+<h1 id="next" tabindex="-1"></h1>
+<p id="how"></p>
+<textarea id="message" rows="4" readonly aria-label="Your message"></textarea>
+<button id="again" type="button">Send it again</button>
+<div class="card"><span id="yours"></span><b>Sweet Talk</b></div>
+<p>It locks the apps you pick until you type something kind. For iPhone. Coming to the App Store.</p>
+</section>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Help</a></footer>
+</main>
+<script type="module">
+import { cleanName, linkProblem, pack, tidy } from './talk.js';
+
+const IDEAS = [
+  'You are doing better than you think.', 'You make every room better.', 'You are allowed to rest.',
+  'You have survived every bad day so far.', 'You are easy to love.', 'You do not have to earn a good day.',
+  'You are allowed to put the phone down.', 'You are somebody\'s favorite person.', 'You are not behind.',
+];
+const $ = (id) => document.getElementById(id);
+// The name is after the #, which browsers don't send to us.
+const friend = cleanName(new URLSearchParams(location.hash.slice(1)).get('n'));
+if (friend) {
+  $('ask').textContent = `What does ${friend} need to hear before scrolling?`;
+  $('send').textContent = `Send it to ${friend}`;
+}
+for (const idea of IDEAS.sort(() => Math.random() - 0.5).slice(0, 3)) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'idea';
+  b.textContent = idea;
+  b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => { $('line').value = idea; mark(); };
+  $('ideas').append(b);
+}
+const mark = () => { for (const b of $('ideas').children) b.setAttribute('aria-pressed', String(b.textContent === $('line').value)); };
+$('line').oninput = mark;
+// Another friend's link opened in the same tab.
+addEventListener('hashchange', () => location.reload());
+
+let message = '';
+const them = friend || 'your friend';
+const copy = async () => {
+  try { await navigator.clipboard.writeText(message); return true; } catch {}
+  $('message').select();
+  try { return document.execCommand('copy'); } catch { return false; }
+};
+/** We can't see whether it was sent, so nothing here says it was. */
+const send = async () => {
+  if (navigator.share) {
+    try { await navigator.share({ text: message }); return show(`Make sure it went to ${them}.`, 'If it didn\'t, send it again.'); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  show('', '');
+  if (await copy()) show('Copied.', `Now paste it in a message to ${them}.`);
+  else show('Almost there.', `Copy this and send it to ${them}.`);
+};
+const show = (title, how) => {
+  $('pick').hidden = true;
+  $('after').hidden = false;
+  $('message').value = message;
+  $('next').textContent = title;
+  $('how').textContent = how;
+  $('yours').textContent = `Want ${friend || 'them'} to pick yours?`;
+  $('next').focus();
+};
+$('pick').onsubmit = (e) => {
+  e.preventDefault();
+  const line = tidy($('line').value);
+  const name = cleanName($('name').value);
+  const problem = !line ? 'Pick one, or write your own.' : linkProblem(line) ?? (name ? null : `Add your first name, so ${friend || 'they'} ${friend ? 'knows' : 'know'} it's you.`);
+  $('problem').textContent = problem ?? '';
+  if (problem) return void (line && !linkProblem(line) ? $('name') : $('line')).focus();
+  message = `I picked your phone password. Open it to see: ${new URL('open', location.href.split('#')[0])}#${pack(line, name)}`;
+  void send();
+};
+$('again').onclick = () => void send();
+</script>
+</body>
+</html>

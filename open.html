@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your new phone password</title>
+<meta property="og:title" content="I picked your phone password">
+<meta property="og:description" content="Open it to see what you have to type.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a class="brand" href="./">sweet talk</a>
+<h1 id="who">Your friend picked your phone password.</h1>
+<div id="good">
+<p>Open it in Sweet Talk to see what it says. Nothing changes until you say yes.</p>
+<p><a id="open" class="button" href="#">Open in Sweet Talk</a></p>
+<p class="note">Nothing happened? Open this page in Safari on your iPhone and tap it again.</p>
+<div class="card">Don't have it yet?<b>Sweet Talk</b></div>
+<p>It locks the apps you pick until you type something kind. For iPhone. Coming to the App Store.</p>
+</div>
+<noscript><p>This page needs JavaScript.</p></noscript>
+<footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Help</a></footer>
+</main>
+<script type="module">
+import { pack, unpack } from './talk.js';
+
+const $ = (id) => document.getElementById(id);
+const read = () => {
+  const found = unpack(location.hash.slice(1));
+  $('good').hidden = !found;
+  // The words are never shown here: only the app shows them, where they can be turned down.
+  $('who').textContent = !found ? 'This link doesn\'t work. Ask your friend to send it again.' : `${found.name || 'Your friend'} picked your phone password.`;
+  if (found) $('open').href = `sweettalk://gift?c=${pack(found.line, found.name)}`;
+};
+read();
+addEventListener('hashchange', read);
+</script>
+</body>
+</html>

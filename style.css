@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: #FFE3F0; color: #3A0724; font: 600 18px/1.55 Nunito, system-ui, sans-serif; }
 main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
-h1, .brand { font-family: "Bagel Fat One", Nunito, sans-serif; font-weight: 400; line-height: 1.05; }
+h1, .brand { font-family: "Bagel Fat One", Nunito, sans-serif; font-weight: 400; line-height: 1.05; overflow-wrap: anywhere; }
 h1 { font-size: clamp(40px, 11vw, 64px); margin: 40px 0 16px; }
 h2 { font-size: 20px; font-weight: 800; margin: 28px 0 4px; }
 p, ul { margin: 0 0 12px; }
@@ -14,3 +14,14 @@ a { color: inherit; }
 .card { background: #FF8CC6; border: 3px solid #3A0724; border-radius: 28px; padding: 24px; margin: 28px 0; }
 .card b { display: block; font: 400 34px/1.1 "Bagel Fat One", Nunito, sans-serif; margin-top: 8px; }
 footer { margin-top: 48px; display: flex; gap: 20px; flex-wrap: wrap; font-size: 16px; }
+[hidden] { display: none !important; }
+label { display: block; font-weight: 800; margin: 20px 0 6px; }
+textarea, input { width: 100%; font: inherit; font-size: 20px; color: inherit; background: #fff; border: 3px solid #3A0724; border-radius: 20px; padding: 14px 16px; }
+textarea { resize: none; }
+button, .button { display: block; width: 100%; font: 400 22px/1.2 "Bagel Fat One", Nunito, sans-serif; color: #3A0724; background: #FFE94A; border: 3px solid #3A0724; border-radius: 28px; box-shadow: 0 4px 0 #3A0724; padding: 16px 20px; text-align: center; text-decoration: none; cursor: pointer; }
+.ideas { display: grid; gap: 10px; margin-top: 20px; }
+.ideas .idea { background: #fff; box-shadow: none; font-size: 20px; text-align: left; }
+.ideas .idea[aria-pressed="true"] { background: #FF8CC6; }
+.problem { min-height: 1.55em; margin: 10px 0; font-weight: 800; }
+.note { font-size: 16px; margin-top: 16px; }
+#next:focus { outline: none; }
