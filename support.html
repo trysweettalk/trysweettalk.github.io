@@ -11,18 +11,49 @@
 <main>
 <a class="brand" href="./">sweet talk</a>
 <h1>Help</h1>
-<p>Email <a href="mailto:sweettalk@linelab.hockey">sweettalk@linelab.hockey</a> for help.</p>
+<form id="write">
+<p>An idea, a problem, something you love. It comes straight to the people who make Sweet Talk.</p>
+<label for="body">Your message</label>
+<textarea id="body" rows="5" maxlength="2000" required></textarea>
+<label for="reply">Your email, if you want a reply</label>
+<input id="reply" type="email" maxlength="200" autocomplete="email">
+<p id="problem" class="problem" role="alert"></p>
+<button id="send">Send</button>
+</form>
+<p id="thanks" role="status" tabindex="-1" hidden><b>Got it. Thank you.</b></p>
+<noscript><p>The form needs JavaScript.</p></noscript>
 <h2>I need my app right now</h2>
 <p>Open Sweet Talk, tap "Unlock", then "Emergency". Everything opens for 15 minutes with no typing. You can also turn the lock off in Settings.</p>
 <h2>My apps aren't locking</h2>
 <p>Open Sweet Talk. If it says "Nothing is locked", tap "Allow Screen Time". Then check that you chose at least one app in Settings.</p>
 <h2>Someone sent me something mean</h2>
-<p>Tap their name on the home screen, then More, to block or report them. They won't be told. You can also email us.</p>
+<p>Tap their name on the home screen, then More, to block or report them. They won't be told. You can also write to us above.</p>
 <h2>Cancel Plus</h2>
 <p>In iPhone Settings, tap your name, then Subscriptions, then Sweet Talk.</p>
 <h2>Delete my account</h2>
-<p>In Sweet Talk, tap "Add a friend", then your username, then "Delete my account".</p>
+<p>In Sweet Talk, open Settings, tap your name or "Your account", then "Delete my account".</p>
 <footer><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Help</a></footer>
 </main>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+// The publishable key: safe to be public. The server decides what it may do.
+const URL_ = 'https://qjizamjkkjljugrjsxuy.supabase.co/rest/v1/rpc/send_feedback', KEY = 'sb_publishable_HPyoVPEZlYxk5jb7_4njcQ_-WVzOkxC';
+const SAY = { too_many: "That's a lot for one day. Try again tomorrow.", bad_email: "That email doesn't look right. Fix it or leave it empty.", bad_feedback: 'Write a few words first.' };
+$('write').onsubmit = async (e) => {
+  e.preventDefault();
+  $('problem').textContent = '';
+  $('send').disabled = true;
+  try {
+    const r = await fetch(URL_, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_body: $('body').value, p_reply: $('reply').value, p_via: 'web' }), signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message);
+    $('write').hidden = true;
+    $('thanks').hidden = false;
+    $('thanks').focus();
+  } catch (x) {
+    $('problem').textContent = SAY[x.message] ?? "That didn't send. Check your connection and try again.";
+  }
+  $('send').disabled = false;
+};
+</script>
 </body>
 </html>
